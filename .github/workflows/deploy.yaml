@@ -27,18 +27,18 @@ jobs:
       - name: Build Docker image
         run: |
           docker build --platform linux/amd64 \
-            -t frayopik/python_api:latest \
-            -t frayopik/python_api:${{ github.sha }} .
+            -t frayopik/api_python:latest \
+            -t frayopik/api_python:${{ github.sha }} .
 
       - name: Push Docker image
         run: |
-          docker push frayopik/python_api:latest
-          docker push frayopik/python_api:${{ github.sha }}
+          docker push frayopik/api_python:latest
+          docker push frayopik/api_python:${{ github.sha }}
 
       - name: Trigger Render Deploy
         env:
           RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
         run: |
           curl --fail --show-error --get \
-            --data-urlencode "imgURL=docker.io/frayopik/python_api:${GITHUB_SHA}" \
+            --data-urlencode "imgURL=docker.io/frayopik/api_python:${GITHUB_SHA}" \
             "$RENDER_DEPLOY_HOOK_URL"
